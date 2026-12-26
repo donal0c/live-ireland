@@ -1,6 +1,10 @@
 # Live Ireland
 
-Live Ireland is a local-first, real-time national dashboard for Ireland that combines public infrastructure feeds into one operational view.
+**A storm warning lands. Where is the rain falling, which areas have lost power and are trains still moving?**
+
+Live Ireland brings public Irish feeds together in a local dashboard. Start in Outages & Alerts, check the weather stations and water levels, then look at train positions and departures.
+
+Each feed updates on its own schedule. Panels flag stale data when the connection drops, and the source health view lets you investigate a missing update.
 
 ## What the app does
 
@@ -26,17 +30,20 @@ The dashboard ships four live tabs:
 - `/transport`
 - `/outages-alerts`
 
-## Quick start (fully local)
+## Run locally
+
+Install Node.js, Docker with Compose and the Supabase CLI. Live feeds require internet access.
 
 ```bash
 npm install
+cp -n .env.example .env
 npm run infra:up
 npm run dev:local
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
-Copy `.env.example` to `.env` and keep local values (for example `REDIS_URL=redis://localhost:6379`).
+The infrastructure script uses Docker Compose and the Supabase CLI. Keep local values in `.env`, including `REDIS_URL=redis://localhost:6379`.
 
 Stop local infra with:
 
@@ -73,13 +80,3 @@ npm run audit:deps
 npm run a11y:scan
 SSE_TEST_CLIENTS=60 SSE_TEST_DURATION_MS=15000 npm run load:sse
 ```
-
-## Research and decisions
-
-This repository follows:
-
-- `../ideas_and_research/technology_stack/08_recommended_stack.md`
-
-Broader data-source research is indexed in:
-
-- `/Users/donalocallaghan/workspace/vibes/Live_Ireland/CLAUDE.md`
